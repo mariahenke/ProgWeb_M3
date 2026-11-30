@@ -22,6 +22,13 @@ app.use('/api/auth', authRoutes);
 // Rotas de vendas
 app.use('/api/vendas', vendasRoutes);
 
+//tratamente de rota nao existente
+app.use((req, res) => { //recebe os parametros de requisição e a resposta que vai dar ao servidor
+  return res.status(404).json({ // not found
+    mensagem: 'Rota não encontrada.'
+  });
+});
+
 // Middleware para tratamento de erros
 app.use(errorMiddleware);
 

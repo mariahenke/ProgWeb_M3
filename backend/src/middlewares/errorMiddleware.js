@@ -6,3 +6,5 @@ export default function errorMiddleware(err, req, res, next) {
     mensagem: 'Ocorreu um erro interno no servidor.'
   });
 }
+
+

@@ -28,7 +28,12 @@ const routes = [
   {
     path: '/',
     redirect: '/vendas' //quando acessa a pag inicial é redirecionado para /vendas
-  }
+  },
+
+  {
+  path: '/:pathMatch(.*)*', //caminho coringa não cadastrado
+  redirect: '/login'
+}
 ];
 
 const router = createRouter({
