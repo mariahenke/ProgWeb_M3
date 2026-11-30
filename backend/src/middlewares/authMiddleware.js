@@ -1,3 +1,5 @@
+//Verifica se o usuário esta autenticado antes de permitir que ele acesse determinadas rotas do sistema
+
 import jwt from 'jsonwebtoken'; //lib que valida os tokens
 
 export function autenticar(req, res, next) { //exporta o middleware do express de reqiosao, resposta e passa a vez pro proximo middleware ou controller

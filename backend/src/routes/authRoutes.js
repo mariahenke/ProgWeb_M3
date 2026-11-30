@@ -1,8 +1,10 @@
-import { Router } from 'express';
-import { login } from '../controllers/authController.js';
+//rotas de autenticação
 
-const router = Router();
+import { Router } from 'express'; //para criar as rotas
+import { login } from '../controllers/authController.js'; //funcao login do controller de autenticação
 
-router.post('/login', login);
+const router = Router(); //registra as rotas do arquivo
 
-export default router;
+router.post('/login', login); //recebe requisição post pq envia os dados pro servidor. caminho da rota e a função de verificação
+
+export default router; 

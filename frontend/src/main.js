@@ -7,4 +7,4 @@ import vuetify from './plugins/vuetify.js';
 createApp(App)
   .use(router)
   .use(vuetify)
-  .mount('#app');
+  .mount('#app'); //monta o app na tela // index.js

@@ -17,13 +17,13 @@ const ehAdmin = usuario?.papel === 'admin';
 async function carregarVendas() {
   try {
     carregando.value = true;
-    erro.value = '';
+    erro.value = ''; //limpa os erros antigos
 
-    const resposta = await requisicao('/vendas');
+    const resposta = await requisicao('/vendas'); //pede a lista de vendas ao back e espera
 
     vendas.value = Array.isArray(resposta)
-      ? resposta
-      : resposta.vendas || [];
+      ? resposta //se for array usa a resposta
+      : resposta.vendas || []; // se naõ for pega a resposta ou nulo
 
   } catch (error) {
     erro.value = error.message || 'Não foi possível carregar as vendas.';
@@ -34,7 +34,7 @@ async function carregarVendas() {
 
 // Formata o valor em reais
 function formatarValor(valor) {
-  return Number(valor).toLocaleString('pt-BR', {
+  return Number(valor).toLocaleString('pt-BR', { //vira numero antes de formatar
     style: 'currency',
     currency: 'BRL'
   });

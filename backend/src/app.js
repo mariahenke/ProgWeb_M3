@@ -1,5 +1,5 @@
-
-import express from 'express';
+//configuração do projeto
+import express from 'express'; //para conseguir receber e responder as req
 import cors from 'cors';
 
 import authRoutes from './routes/authRoutes.js'; // authRoutes tem a rota de login
@@ -24,11 +24,5 @@ app.use('/api/vendas', vendasRoutes);
 
 // Middleware para tratamento de erros
 app.use(errorMiddleware);
-
-app.get('/teste', (req, res) => {
-  res.json({
-    mensagem: 'Backend funcionando!'
-  });
-});
 
 export default app;

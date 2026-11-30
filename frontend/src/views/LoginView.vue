@@ -1,23 +1,23 @@
 
 <script setup>
-import { ref } from 'vue';
+import { ref } from 'vue'; //se o valor muda a tela muda
 import { useRouter } from 'vue-router';
 import { requisicao, salvarSessao } from '../services/api.js';
 
 const router = useRouter();
 
-const email = ref('');
+const email = ref(''); //guarda os inputs
 const senha = ref('');
 const erro = ref('');
-const carregando = ref(false);
-const mostrarSenha = ref(false);
+const carregando = ref(false); //estado de carregamento quando termina a api
+const mostrarSenha = ref(false); //senha oculta
 
 async function entrar() {
-  erro.value = '';
-  carregando.value = true;
+  erro.value = ''; //limpa mensagem antiga de erro
+  carregando.value = true; //estado de carregamento da pag
 
   try {
-    const dados = await requisicao('/auth/login', {
+    const dados = await requisicao('/auth/login', { //envia dados de login em json e espera a rsposta
       method: 'POST',
       body: JSON.stringify({
         email: email.value,
@@ -25,13 +25,13 @@ async function entrar() {
       })
     });
 
-    salvarSessao(dados.token, dados.usuario);
-    router.push('/vendas');
+    salvarSessao(dados.token, dados.usuario); //salva os dados
+    router.push('/vendas'); // redireciona para vendas
 
   } catch (error) {
     erro.value = error.message;
-  } finally {
-    carregando.value = false;
+  } finally { //roda sempre no fim
+    carregando.value = false; // desliga o carregamento
   }
 }
 </script>

@@ -1,17 +1,17 @@
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted } from 'vue'; //roda auto assim que componente termina de ser montado na tela
 import { useRoute, useRouter } from 'vue-router';
-import { requisicao } from '../services/api.js';
+import { requisicao } from '../services/api.js'; //função de requisição
 
-const route = useRoute();
-const router = useRouter();
+const route = useRoute(); //guarda as info da rota atual usado depois em route.params.id
+const router = useRouter(); //controlador de navegação voltar e etc
 
-const venda = ref(null);
+const venda = ref(null); //começa nulo
 const carregando = ref(true);
 const erro = ref('');
 
-async function carregarVenda() {
+async function carregarVenda() { //busca os detalhes de venda no servidor
   try {
     carregando.value = true;
 
