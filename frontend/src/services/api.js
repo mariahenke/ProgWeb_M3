@@ -49,7 +49,8 @@ export async function requisicao(url, opcoes = {}) { //recebe o caminho da API e
   const dados = await resposta.json().catch(() => ({})); //aqui ele le a mensagem json e tranforma em um objeto para os tratamentos  
 
   // Token ausente, inválido ou expirado
-  if (resposta.status === 401) { //Unauthorized
+  // No /auth/login o 401 significa senha errada (não sessão expirada), então ele cai no if de baixo e mostra a mensagem do back
+  if (resposta.status === 401 && url !== '/auth/login') { //Unauthorized
     encerrarSessao(); //apaga os dados do navegador
 
     if (window.location.pathname !== '/login') { //pega o caminho atual da pagina se for diferente de login redireciona pra ela
